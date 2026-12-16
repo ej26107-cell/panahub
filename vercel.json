@@ -2,9 +2,9 @@
   "cleanUrls": false,
   "trailingSlash": false,
   "rewrites": [
-    { "source": "/admin", "destination": "/admin/index.html" },
-    { "source": "/admin/(.*)", "destination": "/admin/index.html" },
-    { "source": "/global-run", "destination": "/global-run/index.html" },
-    { "source": "/global-run/(.*)", "destination": "/global-run/index.html" }
+    { "source": "/admin", "destination": "/index.html" },
+    { "source": "/admin/(.*)", "destination": "/index.html" },
+    { "source": "/global-run", "destination": "/index.html" },
+    { "source": "/global-run/(.*)", "destination": "/index.html" }
   ]
 }
