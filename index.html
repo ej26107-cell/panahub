@@ -6,7 +6,7 @@
 <script src="./support.js"></script>
 </head>
 <body>
-<x-dc>
+<template id="dc-template"><x-dc>
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
@@ -5398,7 +5398,9 @@ a{color:#0057B8;text-decoration:none;} a:hover{color:#004a9e;}
 
 </div>
 
-</x-dc>
+</x-dc></template>
+<script>/* Keep the page template inert so the browser does not load its {{ }} placeholders; hand it to the runtime unchanged. */
+(function () { var t = document.getElementById("dc-template"); var src = t && t.content && t.content.querySelector("x-dc"); if (!src) return; var html = src.innerHTML; var el = document.createElement("x-dc"); Object.defineProperty(el, "innerHTML", { configurable: true, get: function () { return html; } }); t.parentNode.insertBefore(el, t); })();</script>
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
   state = { page: 'home', region: 'all', lang: 'en', dirState: 'FL', q: '', cat: 'all', flRegion: 'all', dmvSub: 'all', dirCat: 'all', verifiedOnly: false, view: 'list', topic: 'start', openMenu: null,
