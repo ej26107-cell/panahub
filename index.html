@@ -10242,7 +10242,9 @@ class Component extends DCLogic {
       const files = Object.assign({}, rg.files, { [slot]: Object.assign({}, rg.files[slot] || {}, patch) });
       this.setState({ rg: Object.assign({}, rg, { files }) });
     };
-    if (slot === 'attachment' && !isPdf && !/^image\//.test(file.type)) return setF({ status: 'error', msg: C('Use a PDF or an image.', 'Usa un PDF o una imagen.'), name: file.name });
+    // PDF uploads are paused until the server-side file checker is deployed (images only).
+    if (isPdf) return setF({ status: 'error', msg: C('PDF uploads are paused for now. Please upload a photo of it instead (JPG, PNG or WEBP).', 'Por ahora no aceptamos PDF. Sube una foto en su lugar (JPG, PNG o WEBP).'), name: file.name });
+    if (slot === 'attachment' && !/^image\//.test(file.type)) return setF({ status: 'error', msg: C('Use a JPG, PNG or WEBP image.', 'Usa una imagen JPG, PNG o WEBP.'), name: file.name });
     if (slot !== 'attachment' && isPdf) return setF({ status: 'error', msg: C('Use a JPG, PNG or WEBP photo.', 'Usa una foto JPG, PNG o WEBP.'), name: file.name });
     const max = isPdf ? 10 : 25;
     if (file.size > max * 1024 * 1024) return setF({ status: 'error', msg: C('This file is larger than ' + max + ' MB.', 'Este archivo pesa más de ' + max + ' MB.'), name: file.name });
@@ -10608,7 +10610,7 @@ class Component extends DCLogic {
       const st = it ? it.status : 'empty';
       return {
         key: k, id: 'rg-file-' + k, label, help,
-        accept: k === 'attachment' ? 'application/pdf,image/jpeg,image/png,image/webp' : 'image/jpeg,image/png,image/webp,image/heic,image/heif',
+        accept: k === 'attachment' ? 'image/jpeg,image/png,image/webp' : 'image/jpeg,image/png,image/webp,image/heic,image/heif',
         hasPreview: !!(it && it.preview), preview: it && it.preview || '', name: it && it.name || '',
         isEmpty: !it, has: !!it,
         statusText: st === 'preparing' ? C('Preparing…', 'Preparando…') : st === 'uploading' ? C('Uploading… ', 'Cargando… ') + (it.progress || 0) + '%' : st === 'done' ? C('Uploaded ✓', 'Cargado ✓') : st === 'error' ? it.msg : '',
@@ -10624,7 +10626,7 @@ class Component extends DCLogic {
       slot('logo', C('Logo', 'Logo'), C('Square works best.', 'Mejor cuadrado.')),
       slot('cover', C('Cover photo', 'Foto de portada'), C('Shown at the top of your listing.', 'Se muestra arriba en tu registro.')),
     ].concat([1, 2, 3, 4, 5].filter(i => i <= photoN + 1).map(i => slot('photo' + i, C('Additional photo ', 'Foto adicional ') + i, ''))).concat([
-      slot('attachment', C('Flyer, menu or brochure', 'Volante, menú o folleto'), C('PDF up to 10 MB, or an image.', 'PDF de hasta 10 MB, o una imagen.')),
+      slot('attachment', C('Flyer, menu or brochure', 'Volante, menú o folleto'), C('A photo of it (JPG, PNG or WEBP). PDF uploads are paused for now.', 'Una foto (JPG, PNG o WEBP). Por ahora no aceptamos PDF.')),
     ]);
     out.rgFilesNote = C('All optional. Photos: JPG, PNG or WEBP up to 25 MB — we resize them and remove hidden location data before uploading. Files stay private until your listing is approved. If an upload fails, retry or remove it — you can still submit.', 'Todo es opcional. Fotos: JPG, PNG o WEBP de hasta 25 MB; las reducimos y quitamos datos ocultos de ubicación antes de cargarlas. Los archivos son privados hasta que se apruebe tu registro. Si una carga falla, reinténtala o quítala: igual puedes enviar.');
 
